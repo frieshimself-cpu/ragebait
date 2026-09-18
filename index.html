@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$RAGEBAIT — The Thinking Man's Memecoin</title>
+  <meta name="description" content="$RAGEBAIT is a memecoin with one utility: a Twitter account that posts the worst takes imaginable until you reply. Engagement is the product." />
+  <meta property="og:title" content="$RAGEBAIT" />
+  <meta property="og:description" content="You are the liquidity. Your replies are the roadmap." />
+  <meta property="og:image" content="assets/chimp.png" />
+  <meta name="theme-color" content="#0b0f14" />
+  <link rel="icon" href="assets/chimp.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a class="brand" href="#top">
+      <img src="assets/chimp.png" alt="" class="brand-mark" />
+      <span>$RAGEBAIT</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#meter">Rage meter</a>
+      <a href="#tokenomics">Tokenomics</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#generator">Bait generator</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-x" data-x-link href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.2-6.8L5.3 22H2.1l7.7-8.8L1 2h6.8l4.7 6.2L18.9 2Zm-1.2 18h1.8L6.4 3.9H4.5L17.7 20Z"/></svg>
+      Get mad with us
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
+
+  <!-- HERO -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A memecoin with exactly one utility</p>
+        <h1>
+          <span class="line">THINK</span>
+          <span class="line">BEFORE YOU</span>
+          <span class="line accent">REPLY.</span>
+        </h1>
+        <p class="lede">
+          Or don’t. We honestly prefer that you don’t.
+          <strong>$RAGEBAIT</strong> is the token behind a Twitter account whose entire job is posting the
+          worst take you’ve ever seen until you quote-tweet it. Every angry reply is a marketing spend
+          we didn’t pay for.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" data-buy-link href="#" target="_blank" rel="noopener">Buy $RAGEBAIT</a>
+          <a class="btn btn-ghost" data-x-link href="#" target="_blank" rel="noopener">Follow the bait</a>
+        </div>
+        <div class="ca-box">
+          <span class="ca-label">CA</span>
+          <code class="ca-value" data-ca>COMING SOON</code>
+          <button class="ca-copy" data-copy-ca title="Copy contract address">Copy</button>
+        </div>
+        <ul class="hero-stats">
+          <li><span class="num" data-count="0">0</span><span class="lbl">apologies issued</span></li>
+          <li><span class="num" data-count="100" data-suffix="%">0</span><span class="lbl">of takes on purpose</span></li>
+          <li><span class="num" data-count="1" data-suffix="">0</span><span class="lbl">chimp, deep in thought</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art">
+        <div class="art-frame">
+          <img src="assets/chimp.png" alt="A chimpanzee resting its chin on its hand, thinking very hard about its next post." class="chimp" />
+          <div class="art-glow" aria-hidden="true"></div>
+        </div>
+        <div class="thought" aria-hidden="true">
+          <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+          <div class="bubble" data-thought>hmm… what if I said pineapple belongs on everything</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap"><div class="ticker" aria-label="Recent posts from the account">
+      <div class="ticker-track" data-ticker>
+        <!-- filled by JS -->
+      </div>
+    </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section">
+      <div class="section-head">
+        <p class="eyebrow">The business model</p>
+        <h2>You are the liquidity. Your replies are the roadmap.</h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-n">01</span>
+          <h3>We post the bait</h3>
+          <p>A take so bad it loops back around to art. Carefully engineered to be wrong in a way that <em>you specifically</em> cannot let slide.</p>
+        </article>
+        <article class="step">
+          <span class="step-n">02</span>
+          <h3>You take the bait</h3>
+          <p>“I never reply to these but—” Yes you do. You always do. That’s the entire thesis. Thank you for your service.</p>
+        </article>
+        <article class="step">
+          <span class="step-n">03</span>
+          <h3>Attention → chart</h3>
+          <p>Every quote-tweet drags three more people into the replies. Eyeballs land on the ticker. The chimp keeps thinking. Number does what number does.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- RAGE METER -->
+    <section id="meter" class="section section-dark">
+      <div class="section-head">
+        <p class="eyebrow">Live-ish</p>
+        <h2>The Rage Meter</h2>
+        <p class="sub">A scientifically meaningless dashboard of the account’s impact on the human condition.</p>
+      </div>
+      <div class="meter">
+        <div class="meter-bar">
+          <div class="meter-fill" data-meter-fill></div>
+          <span class="meter-label" data-meter-label>Calibrating…</span>
+        </div>
+        <div class="meter-grid">
+          <div class="stat"><span class="num" data-count="48213">0</span><span class="lbl">“ratio” replies</span></div>
+          <div class="stat"><span class="num" data-count="9004">0</span><span class="lbl">quote-tweets that start with “imagine”</span></div>
+          <div class="stat"><span class="num" data-count="1337">0</span><span class="lbl">people who said they were muting us</span></div>
+          <div class="stat"><span class="num" data-count="1336">0</span><span class="lbl">…who came back</span></div>
+          <div class="stat"><span class="num" data-count="612">0</span><span class="lbl">community notes dodged</span></div>
+          <div class="stat"><span class="num" data-count="0">0</span><span class="lbl">takes retracted</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOKENOMICS -->
+    <section id="tokenomics" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Tokenomics</p>
+        <h2>Simple enough to explain in a reply.</h2>
+      </div>
+      <div class="tok-grid">
+        <div class="tok">
+          <span class="tok-big">1B</span>
+          <span class="tok-lbl">Total supply</span>
+          <p>One billion. One for every person we’ve annoyed, with room to grow.</p>
+        </div>
+        <div class="tok">
+          <span class="tok-big">0%</span>
+          <span class="tok-lbl">Buy / sell tax</span>
+          <p>The only thing we tax is your patience.</p>
+        </div>
+        <div class="tok">
+          <span class="tok-big">🔥</span>
+          <span class="tok-lbl">LP burned</span>
+          <p>Liquidity is locked. Our opinions are not.</p>
+        </div>
+        <div class="tok">
+          <span class="tok-big">100%</span>
+          <span class="tok-lbl">Utility is spite</span>
+          <p>No staking. No DAO. No app. Just a chimp, a keyboard, and your worst impulses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap" class="section section-dark">
+      <div class="section-head">
+        <p class="eyebrow">Roadmap</p>
+        <h2>Phases, allegedly.</h2>
+      </div>
+      <ol class="roadmap">
+        <li class="phase done">
+          <span class="phase-n">Phase 1</span>
+          <h3>Post</h3>
+          <p>Launch the account. Say something unforgivable about breakfast foods.</p>
+        </li>
+        <li class="phase done">
+          <span class="phase-n">Phase 2</span>
+          <h3>Get ratioed</h3>
+          <p>Achieve a reply-to-like ratio that would end a normal person’s career.</p>
+        </li>
+        <li class="phase active">
+          <span class="phase-n">Phase 3</span>
+          <h3>Keep posting</h3>
+          <p>Double down. Triple down. Quote-tweet our own haters with “interesting.”</p>
+        </li>
+        <li class="phase">
+          <span class="phase-n">Phase 4</span>
+          <h3>Trend for the wrong reasons</h3>
+          <p>Get a screenshot of our tweet on a news site with the words “sparks outrage.”</p>
+        </li>
+        <li class="phase">
+          <span class="phase-n">Phase 5</span>
+          <h3>???</h3>
+          <p>The chimp has not told us yet. He is still thinking.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- BAIT GENERATOR -->
+    <section id="generator" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Interactive</p>
+        <h2>The Bait Generator</h2>
+        <p class="sub">Can’t think of anything to be wrong about? Let the chimp think for you.</p>
+      </div>
+      <div class="gen">
+        <div class="tweet">
+          <div class="tweet-head">
+            <img src="assets/chimp.png" alt="" class="tweet-avatar" />
+            <div>
+              <span class="tweet-name">RAGEBAIT <span class="verified" title="Bought it">✓</span></span>
+              <span class="tweet-handle" data-x-handle>@ragebait</span>
+            </div>
+          </div>
+          <p class="tweet-body" data-bait>Press the button. Ruin someone’s afternoon.</p>
+          <div class="tweet-foot">
+            <span>💬 <b data-fake-replies>—</b></span>
+            <span>🔁 <b data-fake-rts>—</b></span>
+            <span>❤️ <b data-fake-likes>—</b></span>
+          </div>
+        </div>
+        <div class="gen-actions">
+          <button class="btn btn-primary" data-gen>Generate bait</button>
+          <button class="btn btn-ghost" data-copy-bait>Copy</button>
+          <a class="btn btn-ghost" data-tweet-it href="#" target="_blank" rel="noopener">Post it yourself</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-dark">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>Frequently angry questions.</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Do you actually believe the things you post?</summary>
+          <p>The chimp believes in you. That’s as far as we’re willing to go.</p>
+        </details>
+        <details>
+          <summary>What does the token do?</summary>
+          <p>It goes up and down. Between those two events, it exists as a monument to how easy it is to make people type.</p>
+        </details>
+        <details>
+          <summary>Is this a serious project?</summary>
+          <p>We have a roadmap with a phase called “???”. You decide.</p>
+        </details>
+        <details>
+          <summary>Why a chimp?</summary>
+          <p>Look at him. He is thinking so hard. He’s about to say something terrible and he knows it. That’s the whole brand.</p>
+        </details>
+        <details>
+          <summary>Are you going to reply to my reply?</summary>
+          <p>Only with “interesting.”</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final">
+      <img src="assets/chimp.png" alt="" class="final-chimp" />
+      <h2>Still reading? <span class="accent">You’re already in the replies.</span></h2>
+      <div class="cta-row center">
+        <a class="btn btn-primary" data-buy-link href="#" target="_blank" rel="noopener">Buy $RAGEBAIT</a>
+        <a class="btn btn-ghost" data-x-link href="#" target="_blank" rel="noopener">Follow on X</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span data-year></span> $RAGEBAIT. Not financial advice. Not any kind of advice. The chimp is a painting.</p>
+    <p class="fine">Memecoins are extremely volatile and you can lose everything. Never spend money you can’t afford to be mad about.</p>
+  </footer>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
