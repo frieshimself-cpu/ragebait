@@ -1,5 +1,5 @@
 /* ============================================================
-   $RAGEBAIT — palette lifted from the painting:
+   $RAGEBAIT: palette lifted from the painting:
    steel blue / slate / bone highlights, with a red accent
    because it's called ragebait.
    ============================================================ */
@@ -360,7 +360,7 @@ summary {
 }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; color: var(--rage); font-family: var(--font-display); font-size: 24px; }
-details[open] summary::after { content: "–"; }
+details[open] summary::after { content: "-"; }
 details p { padding: 0 0 18px; color: var(--ink-2); }
 
 /* final */

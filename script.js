@@ -1,5 +1,5 @@
 /* ============================================================
-   $RAGEBAIT — site config + interactions
+   $RAGEBAIT: site config + interactions
    Edit the CONFIG block and nothing else needs touching.
    ============================================================ */
 const CONFIG = {
@@ -37,7 +37,7 @@ const BAIT = [
   "chess is just checkers for people who hate fun",
   "i've never lost money in crypto. i've only ever been 'early'.",
   "iced coffee in winter isn't brave it's stupid",
-  "'i called it' — you also called the other 40 things that didn't happen",
+  "'i called it'. you also called the other 40 things that didn't happen",
   "ketchup on eggs is a personality trait and a crime",
   "the best time to buy was yesterday. the second best time is to ask me and do the opposite.",
 ];
@@ -182,7 +182,7 @@ function observe() {
     const fill = $("[data-meter-fill]");
     const label = $("[data-meter-label]");
     fill.style.width = "87%";
-    const stages = ["Calibrating…", "Mildly annoyed", "Typing…", "Deleted a reply and retyped it", "Quote-tweeting with 'imagine'", "PEAK RAGE — 87%"];
+    const stages = ["Calibrating…", "Mildly annoyed", "Typing…", "Deleted a reply and retyped it", "Quote-tweeting with 'imagine'", "PEAK RAGE: 87%"];
     stages.forEach((s, i) => setTimeout(() => (label.textContent = s), i * 420));
     mio.disconnect();
   }, { threshold: 0.4 });
