@@ -10,9 +10,9 @@ Everything you'll want to change lives at the top of `script.js`:
 
 ```js
 const CONFIG = {
-  xHandle: "ragebait",   // X handle without the @
-  contractAddress: "",   // paste the CA when live; empty shows "COMING SOON"
-  buyUrl: "",            // dex / launchpad link; empty falls back to X
+  xHandle: "ragebaitpf",                 // X handle without the @
+  contractAddress: "7gMD...pump",        // shown in the CA box; empty shows "COMING SOON"
+  buyUrl: "https://pump.fun/coin/...",   // dex / launchpad link; empty falls back to X
 };
 ```
 

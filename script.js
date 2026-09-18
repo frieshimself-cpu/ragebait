@@ -3,9 +3,9 @@
    Edit the CONFIG block and nothing else needs touching.
    ============================================================ */
 const CONFIG = {
-  xHandle: "ragebait",                 // without the @
-  contractAddress: "",                 // paste CA here when live; empty shows "COMING SOON"
-  buyUrl: "",                          // e.g. a pump.fun / dex link; empty falls back to X
+  xHandle: "ragebaitpf",               // without the @
+  contractAddress: "7gMDACmay4wUc3jsUY3LQG5BYVQFQHMUFAKE5wLdpump",
+  buyUrl: "https://pump.fun/coin/7gMDACmay4wUc3jsUY3LQG5BYVQFQHMUFAKE5wLdpump",
 };
 
 /* The bait. Deliberately dumb, deliberately harmless. */
