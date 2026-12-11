@@ -109,6 +109,7 @@
     }
 
     function frame(now) {
+      if (window.CV_GL_ACTIVE) return; // WebGL hero took over
       requestAnimationFrame(frame);
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;

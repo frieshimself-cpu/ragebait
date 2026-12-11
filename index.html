@@ -9,40 +9,47 @@
   <meta property="og:title" content="$CVIRUS | Patient Zero Is On Pump.fun" />
   <meta property="og:description" content="One wallet. One dollar. Every coin on pump.fun is a potential host." />
   <meta property="og:image" content="assets/logo.svg" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=JetBrains+Mono:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=JetBrains+Mono:wght@300;400;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="is-booting">
 
-  <!-- ================= BOOT SEQUENCE ================= -->
-  <div class="boot" id="boot" aria-hidden="true">
-    <div class="boot__inner">
-      <img src="assets/logo.svg" class="boot__logo" alt="" />
-      <pre class="boot__log" id="bootLog"></pre>
-      <div class="boot__bar"><span id="bootBar"></span></div>
-      <div class="boot__pct"><span id="bootPct">0</span>% SEQUENCED</div>
+  <!-- ================= LOADER ================= -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__panel loader__panel--top"></div>
+    <div class="loader__panel loader__panel--bot"></div>
+    <div class="loader__ui">
+      <div class="loader__row">
+        <span>CV-LAB // SPECIMEN RELEASE</span>
+        <span id="loaderStatus">SEQUENCING</span>
+      </div>
+      <div class="loader__center">
+        <img src="assets/logo.svg" class="loader__logo" alt="" />
+        <div class="loader__count"><span id="loaderNum">000</span><i>%</i></div>
+      </div>
+      <pre class="loader__log" id="loaderLog"></pre>
+      <div class="loader__bar"><span id="loaderBar"></span></div>
     </div>
   </div>
 
-  <!-- ================= GLOBAL FX LAYERS ================= -->
+  <!-- ================= GLOBAL FX ================= -->
   <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
-  <div class="fx-grid" aria-hidden="true"></div>
+  <canvas id="trailCanvas" class="trail-canvas" aria-hidden="true"></canvas>
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="fx-vignette" aria-hidden="true"></div>
   <div class="fx-scan" aria-hidden="true"></div>
   <div class="fx-noise" aria-hidden="true"></div>
-  <div class="cursor" id="cursor" aria-hidden="true"><span></span><i></i></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span></span><i></i><b class="cursor__label">INFECT</b></div>
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 
-  <!-- ================= HUD FRAME ================= -->
-  <div class="hud-frame" aria-hidden="true">
-    <span class="hud-corner tl"></span><span class="hud-corner tr"></span>
-    <span class="hud-corner bl"></span><span class="hud-corner br"></span>
-    <div class="hud-side left"><span id="hudCoords">LAT 00.0000 / LNG 00.0000</span></div>
-    <div class="hud-side right"><span>BIOSAFETY LEVEL 4 // CONTAINMENT: <b class="blink-red">FAILED</b></span></div>
+  <div class="exposure" aria-hidden="true">
+    <span class="exposure__lbl">EXPOSURE</span>
+    <div class="exposure__track"><span id="exposureFill"></span></div>
+    <span class="exposure__val" id="exposureVal">000%</span>
   </div>
 
   <!-- ================= NAV ================= -->
@@ -52,17 +59,17 @@
       <span>$CVIRUS</span>
     </a>
     <nav class="nav__links" id="navLinks">
-      <a href="#protocol" data-scramble>Protocol</a>
-      <a href="#outbreak" data-scramble>Outbreak</a>
-      <a href="#pathogen" data-scramble>Pathogen</a>
-      <a href="#lab" data-scramble>Lab</a>
-      <a href="#phases" data-scramble>Phases</a>
-      <a href="#faq" data-scramble>FAQ</a>
+      <a href="#protocol"><i>01</i><span data-scramble>Spread</span></a>
+      <a href="#board"><i>02</i><span data-scramble>Game</span></a>
+      <a href="#outbreak"><i>03</i><span data-scramble>Outbreak</span></a>
+      <a href="#pathogen"><i>04</i><span data-scramble>Pathogen</span></a>
+      <a href="#lab"><i>05</i><span data-scramble>Lab</span></a>
+      <a href="#phases"><i>06</i><span data-scramble>Phases</span></a>
     </nav>
-    <div class="nav__status">
-      <span class="pulse-dot"></span>
-      <span id="navClock">00:00:00</span> UTC
-    </div>
+    <button class="nav__sound" id="soundToggle" aria-pressed="false" aria-label="Toggle sound">
+      <span class="eq"><i></i><i></i><i></i><i></i></span>
+      <em>SOUND OFF</em>
+    </button>
     <a class="btn btn--toxic btn--sm nav__buy" data-buy href="#" target="_blank" rel="noopener" data-magnetic>Get Infected</a>
     <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
   </header>
@@ -71,40 +78,25 @@
 
     <!-- ================= HERO ================= -->
     <section class="hero" id="hero">
-      <canvas id="virusCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+      <canvas id="virusCanvas" class="hero__canvas hero__canvas--2d" aria-hidden="true"></canvas>
+      <canvas id="glCanvas" class="hero__canvas hero__canvas--gl" aria-hidden="true"></canvas>
+      <div class="gl-labels" id="glLabels" aria-hidden="true"></div>
 
-      <div class="hero__readout hero__readout--tl">
-        <div class="ro-title">// SPECIMEN</div>
-        <div class="ro-row"><span>STRAIN</span><b>CV-01 "PUMPVID"</b></div>
-        <div class="ro-row"><span>HOST</span><b>SOLANA / PUMP.FUN</b></div>
-        <div class="ro-row"><span>VECTOR</span><b>$1 BUY + CALL-OUT</b></div>
-        <div class="ro-row"><span>R&#8320;</span><b id="r0Live">∞</b></div>
-      </div>
-
-      <div class="hero__readout hero__readout--tr">
-        <div class="ro-title">// VIRAL LOAD <em id="liveTag">OFFLINE</em></div>
-        <div class="ro-row"><span>PRICE</span><b data-live="price">--</b></div>
-        <div class="ro-row"><span>MCAP</span><b data-live="mcap">--</b></div>
-        <div class="ro-row"><span>24H VOL</span><b data-live="vol">--</b></div>
-        <div class="ro-row"><span>24H Δ</span><b data-live="change">--</b></div>
+      <div class="hero__top">
+        <span>FILE Nº CV-01 // <b>CLASSIFIED</b></span>
+        <span class="hero__alert"><i></i>OUTBREAK DETECTED</span>
+        <span>SOLANA <em>·</em> PUMP.FUN</span>
       </div>
 
       <div class="hero__content">
-        <div class="hero__eyebrow">
-          <span class="tag tag--red">⚠ OUTBREAK DETECTED</span>
-          <span class="tag">SOLANA</span>
-          <span class="tag">PUMP.FUN</span>
-        </div>
-
-        <h1 class="hero__title glitch" data-text="CVIRUS">CVIRUS</h1>
-
-        <p class="hero__sub">
-          <span class="type-line" id="heroType"></span><span class="caret">█</span>
-        </p>
-
+        <p class="hero__kicker"><span class="serif">a pathogen engineered for</span> pump.fun</p>
+        <h1 class="hero__title" aria-label="CVIRUS">
+          <span class="glitch" data-text="CVIRUS"><span class="split" data-split>CVIRUS</span></span>
+        </h1>
+        <p class="hero__type"><span id="heroType"></span><span class="caret">█</span></p>
         <p class="hero__lede">
           The dev wallet is <b>patient zero</b>. It walks into other pump.fun coins,
-          buys <b>$1</b>, calls them out in public, and leaves
+          buys exactly <b>$1</b>, calls them out in public, and leaves
           <b class="toxic">$CVIRUS</b> behind in every single host.
         </p>
 
@@ -112,275 +104,256 @@
           <span class="ca__label">CA</span>
           <code class="ca__value" data-ca>INCUBATING…</code>
           <button class="ca__copy" data-copy-ca aria-label="Copy contract address">
-            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+            <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
             <span>COPY</span>
           </button>
         </div>
 
-        <div class="hero__cta">
+        <div class="cta-row">
           <a class="btn btn--toxic" data-buy href="#" target="_blank" rel="noopener" data-magnetic>
-            <span class="btn__glitch">Get Infected</span>
+            <span>Get Infected</span>
             <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M13 3l-1.4 1.4L17.2 10H3v2h14.2l-5.6 5.6L13 19l8-8z"/></svg>
           </a>
           <a class="btn btn--ghost" data-x href="#" target="_blank" rel="noopener" data-magnetic>
-            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20z"/></svg>
-            Follow The Spread
+            <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20z"/></svg>
+            <span>Follow</span>
           </a>
           <a class="btn btn--ghost" data-tg href="#" target="_blank" rel="noopener" data-magnetic>
-            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M9.8 15.3l-.4 5.4c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .6 1.7.3 2-.9l3.6-17c.3-1.5-.6-2.1-1.6-1.7L1.2 9.9c-1.4.6-1.4 1.4-.2 1.8l5.5 1.7L19.2 5.4c.6-.4 1.1-.2.7.2"/></svg>
-            Quarantine Chat
+            <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M9.8 15.3l-.4 5.4c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .6 1.7.3 2-.9l3.6-17c.3-1.5-.6-2.1-1.6-1.7L1.2 9.9c-1.4.6-1.4 1.4-.2 1.8l5.5 1.7L19.2 5.4c.6-.4 1.1-.2.7.2"/></svg>
+            <span>Telegram</span>
           </a>
         </div>
       </div>
 
-      <div class="hero__scroll">
-        <span>SCROLL TO SPREAD</span>
-        <i></i>
-      </div>
+      <div class="hero__hint" aria-hidden="true"><i></i>CLICK THE SPECIMEN</div>
 
-      <div class="hero__stamp" aria-hidden="true">
-        <svg viewBox="0 0 200 200">
-          <defs><path id="circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
-          <text><textPath href="#circ">☣ HIGHLY CONTAGIOUS ☣ DO NOT FADE ☣ ONE DOLLAR AT A TIME </textPath></text>
-        </svg>
-        <img src="assets/logo.svg" alt="" />
+      <div class="hero__spec">
+        <div class="spec"><span>STRAIN</span><b>CV-01 “PUMPVID”</b></div>
+        <div class="spec"><span>VECTOR</span><b>$1 BUY + CALL-OUT</b></div>
+        <div class="spec"><span>R<sub>0</sub></span><b id="r0Live">∞</b></div>
+        <div class="spec"><span>PRICE <em id="liveTag">OFFLINE</em></span><b data-live="price">--</b></div>
+        <div class="spec"><span>MCAP</span><b data-live="mcap">--</b></div>
+        <div class="spec spec--scroll"><span>SCROLL</span><b class="scroll-ind"><i></i></b></div>
       </div>
     </section>
 
     <!-- ================= MARQUEE ================= -->
-    <div class="marquee marquee--toxic" aria-hidden="true">
-      <div class="marquee__track" data-marquee>
-        <span>☣ $CVIRUS</span><span>PATIENT ZERO IS ON PUMP.FUN</span><span>☣ $1 PER HOST</span><span>NO CURE</span><span>☣ NO VACCINE</span><span>EVERY CHART IS A HOST</span><span>☣ CALLED OUT = INFECTED</span><span>SPREAD IT</span>
+    <div class="marquees" aria-hidden="true">
+      <div class="marquee marquee--toxic">
+        <div class="marquee__track" data-marquee>
+          <span>$CVIRUS</span><span class="ic">☣</span><span>PATIENT ZERO IS ON PUMP.FUN</span><span class="ic">☣</span><span>$1 PER HOST</span><span class="ic">☣</span><span>NO CURE</span><span class="ic">☣</span><span>EVERY CHART IS A HOST</span><span class="ic">☣</span>
+        </div>
       </div>
-    </div>
-    <div class="marquee marquee--red marquee--rev" aria-hidden="true">
-      <div class="marquee__track" data-marquee>
-        <span>⚠ CONTAINMENT BREACH</span><span>WASH YOUR WALLET</span><span>⚠ HOST COUNT RISING</span><span>DO NOT TOUCH THE GREEN CANDLE</span><span>⚠ QUARANTINE FAILED</span><span>IT'S IN YOUR PORTFOLIO NOW</span>
+      <div class="marquee marquee--dark marquee--rev">
+        <div class="marquee__track" data-marquee>
+          <span>CONTAINMENT BREACH</span><span class="ic">/</span><span>WASH YOUR WALLET</span><span class="ic">/</span><span>HOST COUNT RISING</span><span class="ic">/</span><span>QUARANTINE FAILED</span><span class="ic">/</span><span>IT'S IN YOUR PORTFOLIO NOW</span><span class="ic">/</span>
+        </div>
       </div>
     </div>
 
-    <!-- ================= PROTOCOL ================= -->
-    <section class="section protocol" id="protocol">
-      <div class="section__head reveal">
-        <div class="section__idx">001 // TRANSMISSION PROTOCOL</div>
-        <h2 class="section__title" data-scramble-on-view>How It Spreads</h2>
-        <p class="section__sub">Four stages. One wallet. Infinite hosts. Every launch on pump.fun is a petri dish and the dev wallet is holding the swab.</p>
+    <!-- ================= MANIFESTO ================= -->
+    <section class="manifesto" id="manifesto">
+      <div class="manifesto__meta">
+        <span>000 // TRANSMISSION</span>
+        <span>CASE NOTES, PATIENT ZERO</span>
       </div>
+      <p class="manifesto__text" data-words>
+        Every launch on pump.fun is a petri dish. Patient zero walks in, buys exactly one dollar,
+        and says something nobody can ignore. The holders look. They follow the wallet.
+        They find $CVIRUS. That is the whole mechanism. That is the whole joke.
+        <span class="serif">It works anyway.</span>
+      </p>
+      <div class="manifesto__sig">
+        <img src="assets/logo.svg" alt="" />
+        <div><b>PATIENT ZERO</b><span>dev wallet, $CVIRUS</span></div>
+      </div>
+    </section>
 
-      <div class="protocol__wrap">
-        <div class="cycle reveal" id="cycle">
-          <svg viewBox="0 0 500 500" class="cycle__svg">
-            <defs>
-              <linearGradient id="ringGrad" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stop-color="#9dff3c"/>
-                <stop offset="1" stop-color="#00f0ff"/>
-              </linearGradient>
-            </defs>
-            <circle cx="250" cy="250" r="200" class="cycle__track"/>
-            <circle cx="250" cy="250" r="200" class="cycle__prog" id="cycleProg"/>
-            <circle cx="250" cy="250" r="160" class="cycle__inner"/>
-            <circle cx="250" cy="250" r="225" class="cycle__outer"/>
-            <g class="cycle__ticks" id="cycleTicks"></g>
-          </svg>
-          <div class="cycle__core">
-            <img src="assets/logo.svg" alt="" />
-            <div class="cycle__stage" id="cycleStage">01 SCAN</div>
-          </div>
-          <button class="cycle__node n1 is-active" data-step="0">01</button>
-          <button class="cycle__node n2" data-step="1">02</button>
-          <button class="cycle__node n3" data-step="2">03</button>
-          <button class="cycle__node n4" data-step="3">04</button>
+    <!-- ================= SEQUENCE (pinned) ================= -->
+    <section class="seq" id="protocol" data-stage="0">
+      <div class="seq__pin">
+        <div class="seq__head">
+          <div class="sec-idx"><span>001</span> TRANSMISSION PROTOCOL</div>
+          <h2 class="sec-title"><span class="split" data-split>How it</span> <span class="serif">spreads</span></h2>
         </div>
 
-        <div class="steps">
-          <article class="step reveal is-active" data-step="0">
-            <div class="step__num">01</div>
-            <div>
-              <h3>SCAN</h3>
-              <p>Patient zero sweeps pump.fun for fresh launches and trending charts. Any coin with a pulse is a potential host.</p>
-              <code class="step__code">&gt; scan --chain solana --source pump.fun --filter "has_pulse"</code>
+        <div class="seq__grid">
+          <ol class="seq__steps">
+            <li data-i="0">
+              <span class="seq__n">01</span>
+              <div><h3>Scan</h3><p>Patient zero sweeps pump.fun for fresh launches. Any coin with a pulse is a host.</p></div>
+            </li>
+            <li data-i="1">
+              <span class="seq__n">02</span>
+              <div><h3>Inject</h3><p>The dev wallet buys exactly <b>$1</b>. On-chain, public, verifiable. One dollar to get inside.</p></div>
+            </li>
+            <li data-i="2">
+              <span class="seq__n">03</span>
+              <div><h3>Call out</h3><p>The host gets called out in its own thread. Every call-out carries the payload: <b class="toxic">$CVIRUS</b>.</p></div>
+            </li>
+            <li data-i="3">
+              <span class="seq__n">04</span>
+              <div><h3>Spread</h3><p>Holders follow the wallet, find the source, and catch it. Then patient zero moves to the next host.</p></div>
+            </li>
+            <li class="seq__progress"><span id="seqBar"></span></li>
+          </ol>
+
+          <div class="seq__stage">
+            <div class="seq__glow"></div>
+            <div class="mock" id="mock">
+              <div class="mock__illus">ILLUSTRATION // NOT A REAL COIN</div>
+              <div class="mock__head">
+                <div class="mock__avatar">
+                  <svg viewBox="0 0 48 48"><defs><linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#ff6b3d"/></linearGradient></defs><rect width="48" height="48" fill="url(#av)"/><circle cx="17" cy="20" r="5" fill="#fff"/><circle cx="31" cy="20" r="5" fill="#fff"/><circle cx="18" cy="21" r="2.4" fill="#111"/><circle cx="32" cy="21" r="2.4" fill="#111"/><path d="M14 32 Q24 39 34 32" stroke="#111" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+                </div>
+                <div class="mock__id">
+                  <b>Frog Wif Hat</b>
+                  <span>$FROGWIF <em>·</em> launched 4m ago</span>
+                </div>
+                <div class="mock__mc"><span>MCAP</span><b id="mockMc">$6.9K</b></div>
+              </div>
+              <div class="mock__chart"><canvas id="mockChart"></canvas></div>
+              <div class="mock__curve"><span>BONDING CURVE</span><div><i id="mockCurve"></i></div><b id="mockCurveVal">12%</b></div>
+              <div class="mock__tabs"><span class="is-on" data-tab="trades">TRADES</span><span data-tab="thread">THREAD</span></div>
+              <div class="mock__feed">
+                <div class="mock__trades">
+                  <div class="tr tr--pz"><span class="w">☣ patient_zero</span><span class="buy">BUY</span><span>$1.00</span><span class="ago">now</span></div>
+                  <div class="tr"><span class="w">7xKp…w3Qe</span><span class="buy">BUY</span><span>$42.10</span><span class="ago">1m</span></div>
+                  <div class="tr"><span class="w">D9aa…pL1z</span><span class="sell">SELL</span><span>$18.75</span><span class="ago">2m</span></div>
+                  <div class="tr"><span class="w">Fq2m…88Lr</span><span class="buy">BUY</span><span>$9.00</span><span class="ago">3m</span></div>
+                </div>
+                <div class="mock__thread">
+                  <div class="cm">
+                    <div class="cm__h"><b>☣ patient_zero</b><em>dev of $CVIRUS</em><span>just now</span></div>
+                    <p id="mockComment"></p>
+                  </div>
+                </div>
+              </div>
+              <svg class="mock__veins" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M200 260 C 150 200, 120 160, 40 120 M200 260 C 260 190, 300 150, 380 80 M200 260 C 140 320, 90 380, 20 470 M200 260 C 250 340, 330 380, 390 470 M200 260 C 200 180, 210 90, 190 10 M200 260 C 210 360, 180 430, 210 515 M120 160 C 90 210, 60 230, 10 250 M300 150 C 330 210, 360 230, 395 260 M90 380 C 140 430, 150 480, 120 515 M330 380 C 280 430, 270 480, 300 515"/>
+              </svg>
+              <div class="mock__stamp">INFECTED</div>
             </div>
-          </article>
-          <article class="step reveal" data-step="1">
-            <div class="step__num">02</div>
-            <div>
-              <h3>INJECT</h3>
-              <p>The dev wallet buys exactly <b>$1</b> of the host. On-chain, public, verifiable. One dollar is all it takes to get inside.</p>
-              <code class="step__code">&gt; inject --dose 1.00 USD --target $HOST</code>
+
+            <div class="seq__reticle"><i></i><i></i><i></i><i></i><span>TARGET ACQUIRED // $FROGWIF</span></div>
+            <div class="seq__tx">
+              <span class="seq__tx-ic">+</span>
+              <div><b>$1.00 BUY</b><span>patient_zero → $FROGWIF</span></div>
             </div>
-          </article>
-          <article class="step reveal" data-step="2">
-            <div class="step__num">03</div>
-            <div>
-              <h3>CALL OUT</h3>
-              <p>The host gets called out in public, in its own comments and on the timeline. Every call-out carries the payload: <b class="toxic">$CVIRUS</b>.</p>
-              <code class="step__code">&gt; broadcast --to $HOST.holders --payload "$CVIRUS"</code>
+            <div class="seq__clones" aria-hidden="true">
+              <span>$PEPE9</span><span>$NPC</span><span>$GROK4</span><span>$CATDAD</span><span>$BONKER</span><span>$MOONLY</span>
             </div>
-          </article>
-          <article class="step reveal" data-step="3">
-            <div class="step__num">04</div>
-            <div>
-              <h3>SPREAD</h3>
-              <p>Holders of the host see the wallet, follow the trail, and catch it. Each new host makes the next infection louder. Repeat forever.</p>
-              <code class="step__code">&gt; replicate --loop infinite</code>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= OUTBREAK / LIVE LOG ================= -->
+    <!-- ================= BOARD GAME ================= -->
+    <section class="section board" id="board">
+      <div class="sec-head">
+        <div class="sec-idx"><span>002</span> FIELD TEST</div>
+        <h2 class="sec-title"><span class="split" data-split>Infect the</span> <span class="serif">board</span></h2>
+        <p class="sec-sub">You are patient zero. Click a coin to buy $1 and call it out. Infection spreads to neighbours on its own. Rugged coins are dead and block it. Use your doses wisely and take the whole board.</p>
+      </div>
+
+      <div class="board__hud reveal">
+        <div class="bh"><span>DOSES</span><b class="doses" id="boardDoses"></b></div>
+        <div class="bh"><span>HOSTS</span><b id="boardCount">0 / 0</b></div>
+        <div class="bh"><span>TIME</span><b id="boardTime">0.00s</b></div>
+        <div class="bh"><span>BEST</span><b id="boardBest">--</b></div>
+        <button class="btn btn--ghost btn--sm" id="boardReset">NEW BOARD ↻</button>
+      </div>
+
+      <div class="board__wrap reveal">
+        <div class="board__grid" id="boardGrid"></div>
+        <div class="board__result" id="boardResult">
+          <div class="board__result-in">
+            <span class="board__result-k" id="resultK">PANDEMIC ACHIEVED</span>
+            <h3 id="resultTitle">Board infected</h3>
+            <p id="resultText"></p>
+            <div class="cta-row">
+              <a class="btn btn--toxic btn--sm" id="resultShare" href="#" target="_blank" rel="noopener">SHARE ON X</a>
+              <button class="btn btn--ghost btn--sm" id="resultAgain">PLAY AGAIN</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OUTBREAK MONITOR ================= -->
     <section class="section outbreak" id="outbreak">
-      <div class="section__head reveal">
-        <div class="section__idx">002 // OUTBREAK MONITOR</div>
-        <h2 class="section__title" data-scramble-on-view>Infection Log</h2>
-        <p class="section__sub">Every host the dev wallet has touched. Every dollar. Every call-out. <span class="mode-badge" id="modeBadge">SIMULATION</span></p>
+      <div class="sec-head">
+        <div class="sec-idx"><span>003</span> OUTBREAK MONITOR</div>
+        <h2 class="sec-title"><span class="split" data-split>Infection</span> <span class="serif">log</span></h2>
+        <p class="sec-sub">Every host the dev wallet touches. Every dollar. Every call-out. <span class="mode-badge" id="modeBadge">SIMULATION</span></p>
       </div>
 
       <div class="stats reveal">
-        <div class="stat">
-          <div class="stat__lbl">HOSTS INFECTED</div>
-          <div class="stat__val" id="statHosts">0</div>
-          <div class="stat__spark"><canvas data-spark="hosts"></canvas></div>
-        </div>
-        <div class="stat">
-          <div class="stat__lbl">DOSES ADMINISTERED</div>
-          <div class="stat__val">$<span id="statDose">0</span></div>
-          <div class="stat__spark"><canvas data-spark="dose"></canvas></div>
-        </div>
-        <div class="stat">
-          <div class="stat__lbl">CALL-OUTS BROADCAST</div>
-          <div class="stat__val" id="statCalls">0</div>
-          <div class="stat__spark"><canvas data-spark="calls"></canvas></div>
-        </div>
-        <div class="stat stat--red">
-          <div class="stat__lbl">CURE PROGRESS</div>
-          <div class="stat__val">0.00%</div>
-          <div class="stat__bar"><span></span></div>
-        </div>
+        <div class="stat"><div class="stat__lbl">HOSTS INFECTED</div><div class="stat__val" id="statHosts">0</div><div class="stat__spark"><canvas data-spark="hosts"></canvas></div></div>
+        <div class="stat"><div class="stat__lbl">DOSES ADMINISTERED</div><div class="stat__val">$<span id="statDose">0</span></div><div class="stat__spark"><canvas data-spark="dose"></canvas></div></div>
+        <div class="stat"><div class="stat__lbl">CALL-OUTS BROADCAST</div><div class="stat__val" id="statCalls">0</div><div class="stat__spark"><canvas data-spark="calls"></canvas></div></div>
+        <div class="stat stat--red"><div class="stat__lbl">CURE PROGRESS</div><div class="stat__val">0.00%</div><div class="stat__bar"><span></span></div></div>
       </div>
 
       <div class="monitor reveal">
         <div class="panel panel--graph">
-          <div class="panel__bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span>transmission_graph.exe</span>
-            <span class="panel__right"><span class="pulse-dot"></span> LIVE</span>
-          </div>
+          <div class="panel__bar"><span class="dots"><i></i><i></i><i></i></span><span>transmission_graph</span><span class="panel__right"><span class="pulse-dot"></span> LIVE</span></div>
           <div class="panel__body graph">
             <canvas id="graphCanvas"></canvas>
-            <div class="graph__legend">
-              <span><i class="lg lg--core"></i>PATIENT ZERO</span>
-              <span><i class="lg lg--host"></i>INFECTED HOST</span>
-              <span><i class="lg lg--new"></i>NEW INFECTION</span>
-            </div>
+            <div class="graph__legend"><span><i class="lg lg--core"></i>PATIENT ZERO</span><span><i class="lg lg--host"></i>HOST</span><span><i class="lg lg--new"></i>NEW INFECTION</span></div>
             <div class="graph__tip" id="graphTip"></div>
           </div>
         </div>
-
         <div class="panel panel--term">
-          <div class="panel__bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span>patient_zero@solana:~$ tail -f infections.log</span>
-          </div>
+          <div class="panel__bar"><span class="dots"><i></i><i></i><i></i></span><span>patient_zero@solana:~$ tail -f infections.log</span></div>
           <div class="panel__body term" id="term"></div>
         </div>
       </div>
 
       <div class="hosts reveal">
-        <div class="hosts__head">
-          <span>RECENT HOSTS</span>
-          <span id="hostsCount">0 RECORDS</span>
-        </div>
-        <div class="hosts__table" role="table">
-          <div class="hosts__row hosts__row--head" role="row">
-            <span>TIME</span><span>HOST</span><span>DOSE</span><span>STATUS</span><span>PROOF</span>
-          </div>
-          <div id="hostsBody"></div>
-        </div>
+        <div class="hosts__head"><span>RECENT HOSTS</span><span id="hostsCount">0 RECORDS</span></div>
+        <div class="hosts__row hosts__row--head"><span>TIME</span><span>HOST</span><span>DOSE</span><span>STATUS</span><span>PROOF</span></div>
+        <div id="hostsBody"></div>
       </div>
     </section>
 
-    <!-- ================= PATHOGEN (TOKENOMICS) ================= -->
+    <!-- ================= PATHOGEN ================= -->
     <section class="section pathogen" id="pathogen">
-      <div class="section__head reveal">
-        <div class="section__idx">003 // PATHOGEN PROFILE</div>
-        <h2 class="section__title" data-scramble-on-view>Genome Sequence</h2>
-        <p class="section__sub">Lab-grade breakdown of the specimen. No hidden genes, no lab leak, no presale.</p>
+      <div class="sec-head">
+        <div class="sec-idx"><span>004</span> PATHOGEN PROFILE</div>
+        <h2 class="sec-title"><span class="split" data-split>Genome</span> <span class="serif">sequence</span></h2>
+        <p class="sec-sub">Lab-grade breakdown of the specimen. No hidden genes, no lab leak, no presale.</p>
       </div>
 
       <div class="genome">
-        <div class="genome__helix reveal">
-          <canvas id="dnaCanvas"></canvas>
-          <div class="genome__scan"></div>
-        </div>
-
+        <div class="genome__helix reveal"><canvas id="dnaCanvas"></canvas><div class="genome__scan"></div><span class="genome__lbl">CV-01 // LIVE SEQUENCE</span></div>
         <div class="genome__cards">
-          <div class="gcard reveal" data-tilt>
-            <div class="gcard__id">GENE_01</div>
-            <div class="gcard__k">TICKER</div>
-            <div class="gcard__v toxic">$CVIRUS</div>
-            <div class="gcard__seq" data-seq></div>
-          </div>
-          <div class="gcard gcard--wide reveal" data-tilt>
-            <div class="gcard__id">GENE_02</div>
-            <div class="gcard__k">TOTAL SUPPLY</div>
-            <div class="gcard__v" data-cfg="supply">1,000,000,000</div>
-            <div class="gcard__seq" data-seq></div>
-          </div>
-          <div class="gcard reveal" data-tilt>
-            <div class="gcard__id">GENE_03</div>
-            <div class="gcard__k">ORIGIN</div>
-            <div class="gcard__v" data-cfg="launch">pump.fun fair launch</div>
-            <div class="gcard__seq" data-seq></div>
-          </div>
-          <div class="gcard reveal" data-tilt>
-            <div class="gcard__id">GENE_04</div>
-            <div class="gcard__k">TAX (BUY / SELL)</div>
-            <div class="gcard__v" data-cfg="tax">0 / 0</div>
-            <div class="gcard__seq" data-seq></div>
-          </div>
-          <div class="gcard reveal" data-tilt>
-            <div class="gcard__id">GENE_05</div>
-            <div class="gcard__k">DOSE PER HOST</div>
-            <div class="gcard__v">$<span data-cfg="dose">1</span>.00</div>
-            <div class="gcard__seq" data-seq></div>
-          </div>
-          <div class="gcard gcard--full reveal" data-tilt>
-            <div class="gcard__id">GENE_06</div>
-            <div class="gcard__k">PATIENT ZERO (DEV WALLET)</div>
-            <div class="gcard__v gcard__v--mono"><a data-dev href="#" target="_blank" rel="noopener">ISOLATING…</a></div>
-            <div class="gcard__note">Public. Watch it work. Every infection is on-chain.</div>
-          </div>
+          <div class="gcard reveal" data-tilt><div class="gcard__id">GENE_01</div><div class="gcard__k">TICKER</div><div class="gcard__v toxic">$CVIRUS</div><div class="gcard__seq" data-seq></div></div>
+          <div class="gcard gcard--wide reveal" data-tilt><div class="gcard__id">GENE_02</div><div class="gcard__k">TOTAL SUPPLY</div><div class="gcard__v" data-cfg="supply">1,000,000,000</div><div class="gcard__seq" data-seq></div></div>
+          <div class="gcard reveal" data-tilt><div class="gcard__id">GENE_03</div><div class="gcard__k">ORIGIN</div><div class="gcard__v" data-cfg="launch">pump.fun fair launch</div><div class="gcard__seq" data-seq></div></div>
+          <div class="gcard reveal" data-tilt><div class="gcard__id">GENE_04</div><div class="gcard__k">TAX (BUY / SELL)</div><div class="gcard__v" data-cfg="tax">0 / 0</div><div class="gcard__seq" data-seq></div></div>
+          <div class="gcard reveal" data-tilt><div class="gcard__id">GENE_05</div><div class="gcard__k">DOSE PER HOST</div><div class="gcard__v">$<span data-cfg="dose">1</span>.00</div><div class="gcard__seq" data-seq></div></div>
+          <div class="gcard gcard--full reveal" data-tilt><div class="gcard__id">GENE_06</div><div class="gcard__k">PATIENT ZERO (DEV WALLET)</div><div class="gcard__v gcard__v--mono"><a data-dev href="#" target="_blank" rel="noopener">ISOLATING…</a></div><div class="gcard__note">Public. Watch it work. Every infection is on-chain.</div></div>
         </div>
       </div>
     </section>
 
-    <!-- ================= LAB (GENERATOR) ================= -->
+    <!-- ================= LAB ================= -->
     <section class="section lab" id="lab">
-      <div class="section__head reveal">
-        <div class="section__idx">004 // BIOLAB</div>
-        <h2 class="section__title" data-scramble-on-view>Engineer A Strain</h2>
-        <p class="section__sub">Join the outbreak. Pick a host, pick a strain, and the lab writes the call-out. Copy it, post it, spread it.</p>
+      <div class="sec-head">
+        <div class="sec-idx"><span>005</span> BIOLAB</div>
+        <h2 class="sec-title"><span class="split" data-split>Engineer a</span> <span class="serif">strain</span></h2>
+        <p class="sec-sub">Join the outbreak. Pick a host, pick a strain, and the lab writes the call-out. Copy it, post it, spread it.</p>
       </div>
 
       <div class="lab__grid reveal">
         <div class="panel lab__controls">
-          <div class="panel__bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span>strain_engineer.v1</span>
-          </div>
+          <div class="panel__bar"><span class="dots"><i></i><i></i><i></i></span><span>strain_engineer</span></div>
           <div class="panel__body">
-            <label class="field">
-              <span>TARGET HOST TICKER</span>
-              <div class="field__input">
-                <b>$</b>
-                <input id="labTicker" maxlength="14" placeholder="BONK" autocomplete="off" spellcheck="false" />
-              </div>
+            <label class="field"><span>TARGET HOST TICKER</span>
+              <div class="field__input"><b>$</b><input id="labTicker" maxlength="14" placeholder="BONK" autocomplete="off" spellcheck="false" /></div>
             </label>
-
-            <div class="field">
-              <span>STRAIN</span>
+            <div class="field"><span>STRAIN</span>
               <div class="strains" id="strains">
                 <button class="strain is-active" data-strain="clinical">CLINICAL</button>
                 <button class="strain" data-strain="hostile">HOSTILE</button>
@@ -388,29 +361,14 @@
                 <button class="strain" data-strain="wholesome">WHOLESOME</button>
               </div>
             </div>
-
-            <div class="field">
-              <span>VIRULENCE <em id="virulenceVal">72%</em></span>
-              <input type="range" id="virulence" min="0" max="100" value="72" class="range" />
-            </div>
-
-            <button class="btn btn--toxic btn--block" id="labGo" data-magnetic>
-              <span>SEQUENCE STRAIN</span>
-            </button>
+            <div class="field"><span>VIRULENCE <em id="virulenceVal">72%</em></span><input type="range" id="virulence" min="0" max="100" value="72" class="range" /></div>
+            <button class="btn btn--toxic btn--block" id="labGo" data-magnetic><span>SEQUENCE STRAIN</span></button>
           </div>
         </div>
-
         <div class="panel lab__output">
-          <div class="panel__bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span>payload.txt</span>
-            <span class="panel__right" id="labHash">#000000</span>
-          </div>
+          <div class="panel__bar"><span class="dots"><i></i><i></i><i></i></span><span>payload.txt</span><span class="panel__right" id="labHash">#000000</span></div>
           <div class="panel__body">
-            <div class="petri" id="petri">
-              <canvas id="petriCanvas"></canvas>
-              <div class="petri__text" id="labOut">Enter a host ticker and sequence a strain.</div>
-            </div>
+            <div class="petri" id="petri"><canvas id="petriCanvas"></canvas><div class="petri__ring"></div><div class="petri__text" id="labOut">Enter a host ticker and sequence a strain.</div></div>
             <div class="lab__actions">
               <button class="btn btn--ghost btn--sm" id="labCopy">COPY PAYLOAD</button>
               <a class="btn btn--toxic btn--sm" id="labPost" href="#" target="_blank" rel="noopener">POST ON X</a>
@@ -421,140 +379,100 @@
       </div>
     </section>
 
-    <!-- ================= PHASES (ROADMAP) ================= -->
+    <!-- ================= PHASES ================= -->
     <section class="section phases" id="phases">
-      <div class="section__head reveal">
-        <div class="section__idx">005 // EPIDEMIC CURVE</div>
-        <h2 class="section__title" data-scramble-on-view>Outbreak Phases</h2>
-        <p class="section__sub">A roadmap, if a roadmap was drawn by the CDC on a bad day.</p>
+      <div class="sec-head">
+        <div class="sec-idx"><span>006</span> EPIDEMIC CURVE</div>
+        <h2 class="sec-title"><span class="split" data-split>Outbreak</span> <span class="serif">phases</span></h2>
+        <p class="sec-sub">A roadmap, if a roadmap was drawn by the CDC on a bad day.</p>
       </div>
-
-      <div class="curve reveal">
+      <div class="curve">
         <svg viewBox="0 0 1000 300" preserveAspectRatio="none" class="curve__svg">
-          <defs>
-            <linearGradient id="curveFill" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stop-color="#9dff3c" stop-opacity=".35"/>
-              <stop offset="1" stop-color="#9dff3c" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
+          <defs><linearGradient id="curveFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9dff3c" stop-opacity=".3"/><stop offset="1" stop-color="#9dff3c" stop-opacity="0"/></linearGradient></defs>
           <path class="curve__area" d="M0,295 C150,292 250,285 350,250 C450,215 520,140 600,90 C680,40 800,15 1000,8 L1000,300 L0,300 Z" fill="url(#curveFill)"/>
-          <path class="curve__line" id="curveLine" d="M0,295 C150,292 250,285 350,250 C450,215 520,140 600,90 C680,40 800,15 1000,8"/>
+          <path class="curve__line" d="M0,295 C150,292 250,285 350,250 C450,215 520,140 600,90 C680,40 800,15 1000,8"/>
         </svg>
       </div>
-
       <div class="phase-list">
-        <article class="phase reveal" data-tilt>
-          <div class="phase__top"><span class="phase__n">PHASE 0</span><span class="phase__s phase__s--done">ACTIVE</span></div>
-          <h3>Patient Zero</h3>
-          <ul>
-            <li>Strain released on pump.fun</li>
-            <li>Dev wallet goes public</li>
-            <li>First $1 doses administered</li>
-          </ul>
-        </article>
-        <article class="phase reveal" data-tilt>
-          <div class="phase__top"><span class="phase__n">PHASE 1</span><span class="phase__s">INCUBATING</span></div>
-          <h3>Incubation</h3>
-          <ul>
-            <li>100 hosts infected</li>
-            <li>Call-outs on every trending chart</li>
-            <li>Holders start spreading strains</li>
-          </ul>
-        </article>
-        <article class="phase reveal" data-tilt>
-          <div class="phase__top"><span class="phase__n">PHASE 2</span><span class="phase__s">DORMANT</span></div>
-          <h3>Outbreak</h3>
-          <ul>
-            <li>Bonding curve completes</li>
-            <li>1,000 hosts infected</li>
-            <li>Other devs start asking to be infected</li>
-          </ul>
-        </article>
-        <article class="phase reveal" data-tilt>
-          <div class="phase__top"><span class="phase__n">PHASE 3</span><span class="phase__s phase__s--red">???</span></div>
-          <h3>Pandemic</h3>
-          <ul>
-            <li>Every new launch gets a visit</li>
-            <li>Being called out by $CVIRUS becomes a flex</li>
-            <li>No cure is found</li>
-          </ul>
-        </article>
+        <article class="phase reveal" data-tilt><div class="phase__top"><span>PHASE 0</span><span class="phase__s phase__s--on">ACTIVE</span></div><h3>Patient <span class="serif">zero</span></h3><ul><li>Strain released on pump.fun</li><li>Dev wallet goes public</li><li>First $1 doses administered</li></ul></article>
+        <article class="phase reveal" data-tilt><div class="phase__top"><span>PHASE 1</span><span class="phase__s">INCUBATING</span></div><h3><span class="serif">In</span>cubation</h3><ul><li>100 hosts infected</li><li>Call-outs on every trending chart</li><li>Holders start spreading strains</li></ul></article>
+        <article class="phase reveal" data-tilt><div class="phase__top"><span>PHASE 2</span><span class="phase__s">DORMANT</span></div><h3>Out<span class="serif">break</span></h3><ul><li>Bonding curve completes</li><li>1,000 hosts infected</li><li>Other devs start asking to be infected</li></ul></article>
+        <article class="phase reveal" data-tilt><div class="phase__top"><span>PHASE 3</span><span class="phase__s phase__s--red">???</span></div><h3>Pan<span class="serif">demic</span></h3><ul><li>Every new launch gets a visit</li><li>Being called out becomes a flex</li><li>No cure is found</li></ul></article>
       </div>
     </section>
 
     <!-- ================= FAQ ================= -->
     <section class="section faq" id="faq">
-      <div class="section__head reveal">
-        <div class="section__idx">006 // LAB NOTES</div>
-        <h2 class="section__title" data-scramble-on-view>Symptoms &amp; Questions</h2>
-      </div>
-
-      <div class="faq__list">
-        <details class="qa reveal">
-          <summary><span class="qa__n">Q.01</span>What is $CVIRUS?<i></i></summary>
-          <p>A memecoin on Solana, launched on pump.fun, built around one bit: the dev wallet behaves like a virus. It buys $1 of other pump.fun coins, calls them out, and every call-out promotes $CVIRUS.</p>
-        </details>
-        <details class="qa reveal">
-          <summary><span class="qa__n">Q.02</span>Why only $1?<i></i></summary>
-          <p>Because a virus doesn't need much to get in. $1 is enough to show up in the host's holders and transactions, and it means the wallet can visit as many coins as possible.</p>
-        </details>
-        <details class="qa reveal">
-          <summary><span class="qa__n">Q.03</span>Can I verify the infections?<i></i></summary>
-          <p>Yes. The dev wallet is public and every buy is on-chain. The infection log on this page links each host to its transaction and call-out once they're live.</p>
-        </details>
-        <details class="qa reveal">
-          <summary><span class="qa__n">Q.04</span>How do I help it spread?<i></i></summary>
-          <p>Use the Biolab above to engineer a call-out for any coin, post it, and tag the outbreak. Every holder is a carrier.</p>
-        </details>
-        <details class="qa reveal">
-          <summary><span class="qa__n">Q.05</span>Is there a cure?<i></i></summary>
-          <p>Researchers are at 0.00%. They've been at 0.00% for a while.</p>
-        </details>
+      <div class="faq__grid">
+        <div class="sec-head">
+          <div class="sec-idx"><span>007</span> LAB NOTES</div>
+          <h2 class="sec-title"><span class="split" data-split>Symptoms</span> <span class="serif">&amp; questions</span></h2>
+        </div>
+        <div class="faq__list">
+          <details class="qa reveal"><summary><span class="qa__n">Q.01</span>What is $CVIRUS?<i></i></summary><p>A memecoin on Solana, launched on pump.fun, built around one bit: the dev wallet behaves like a virus. It buys $1 of other pump.fun coins, calls them out, and every call-out promotes $CVIRUS.</p></details>
+          <details class="qa reveal"><summary><span class="qa__n">Q.02</span>Why only $1?<i></i></summary><p>Because a virus doesn't need much to get in. $1 is enough to show up in a host's trades and holders, and it means the wallet can visit as many coins as possible.</p></details>
+          <details class="qa reveal"><summary><span class="qa__n">Q.03</span>Can I verify the infections?<i></i></summary><p>Yes. The dev wallet is public and every buy is on-chain. The infection log links each host to its transaction and call-out once they're live.</p></details>
+          <details class="qa reveal"><summary><span class="qa__n">Q.04</span>How do I help it spread?<i></i></summary><p>Use the Biolab to engineer a call-out for any coin, post it, and tag the outbreak. Every holder is a carrier.</p></details>
+          <details class="qa reveal"><summary><span class="qa__n">Q.05</span>Is there a cure?<i></i></summary><p>Researchers are at 0.00%. They've been at 0.00% for a while.</p></details>
+        </div>
       </div>
     </section>
 
-    <!-- ================= FINAL CTA ================= -->
+    <!-- ================= FINAL ================= -->
     <section class="final" id="final">
-      <div class="final__inner reveal">
-        <div class="final__warn">⚠ YOU HAVE BEEN EXPOSED ⚠</div>
-        <h2 class="final__title glitch" data-text="CATCH IT">CATCH IT</h2>
-        <p>There is no vaccine. There is only the chart.</p>
-        <div class="hero__cta">
-          <a class="btn btn--toxic btn--lg" data-buy href="#" target="_blank" rel="noopener" data-magnetic>Get Infected</a>
-          <button class="btn btn--ghost btn--lg" data-copy-ca data-magnetic>Copy CA</button>
+      <div class="final__inner">
+        <div class="final__warn"><i></i>YOU HAVE BEEN EXPOSED</div>
+        <h2 class="final__title"><span class="split" data-split>Catch it.</span></h2>
+        <p>There is no vaccine. <span class="serif">There is only the chart.</span></p>
+        <div class="cta-row cta-row--center">
+          <a class="btn btn--toxic btn--lg" data-buy href="#" target="_blank" rel="noopener" data-magnetic><span>Get Infected</span></a>
+          <button class="btn btn--ghost btn--lg" data-copy-ca data-magnetic><span>Copy CA</span></button>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="footer__top">
-      <div class="footer__brand">
-        <img src="assets/logo.svg" alt="" />
-        <span>$CVIRUS</span>
+    <div class="footer__grid">
+      <div class="footer__col">
+        <span class="footer__k">SPECIMEN</span>
+        <p>$CVIRUS. A memecoin that spreads one dollar at a time.</p>
       </div>
-      <div class="footer__links">
-        <a data-x href="#" target="_blank" rel="noopener">X / TWITTER</a>
-        <a data-tg href="#" target="_blank" rel="noopener">TELEGRAM</a>
-        <a data-buy href="#" target="_blank" rel="noopener">PUMP.FUN</a>
-        <a data-dexs href="#" target="_blank" rel="noopener">DEXSCREENER</a>
+      <div class="footer__col">
+        <span class="footer__k">VECTORS</span>
+        <a data-x href="#" target="_blank" rel="noopener">X / Twitter ↗</a>
+        <a data-tg href="#" target="_blank" rel="noopener">Telegram ↗</a>
+      </div>
+      <div class="footer__col">
+        <span class="footer__k">MARKETS</span>
+        <a data-buy href="#" target="_blank" rel="noopener">pump.fun ↗</a>
+        <a data-dexs href="#" target="_blank" rel="noopener">DexScreener ↗</a>
+      </div>
+      <div class="footer__col">
+        <span class="footer__k">STATUS</span>
+        <p><span class="pulse-dot"></span> Spreading. <span id="uptime">00:00:00</span> since exposure.</p>
       </div>
     </div>
+    <div class="footer__mark" aria-hidden="true"><span>$CVIRUS</span></div>
     <p class="footer__fine">
-      $CVIRUS is a memecoin with no intrinsic value or expectation of financial return. It is not a real virus, not medical
-      advice and not investment advice. Memecoins are extremely volatile and you can lose everything. Never spend money you
-      can't afford to lose. DYOR.
+      $CVIRUS is a memecoin with no intrinsic value or expectation of financial return. It is not a real virus, not medical advice
+      and not investment advice. Memecoins are extremely volatile and you can lose everything. Never spend money you can't afford to lose. DYOR.
     </p>
     <div class="footer__bottom">
       <span>© <span id="year">2026</span> $CVIRUS // ALL HOSTS RESERVED</span>
-      <span>BUILD CV-01 // <span id="uptime">00:00:00</span> SINCE EXPOSURE</span>
+      <span>TYPE “CVIRUS” ANYWHERE</span>
     </div>
   </footer>
 
+  <div class="outbreak-fx" id="outbreakFx" aria-hidden="true"><canvas></canvas><div><span>YOU ARE NOW A</span><b>CARRIER</b></div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/virus.js"></script>
   <script src="js/main.js"></script>
+  <script type="module" src="js/hero-gl.js"></script>
 </body>
 </html>

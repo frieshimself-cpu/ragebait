@@ -35,13 +35,17 @@ The graph, terminal, counters and host table all build themselves from this list
 
 ## What's on the page
 
-- Boot sequence, 3D virus renderer (canvas), spore particle field, glitch/scanline/noise FX, custom cursor
-- Transmission Protocol: animated 4-stage infection cycle
-- Outbreak Monitor: transmission graph, live terminal, stats with sparklines, host table
-- Genome Sequence: tokenomics with an animated DNA helix
-- Biolab: a call-out generator (pick a host ticker + strain, then copy it or post it to X)
-- Outbreak Phases roadmap, FAQ, footer disclaimer
+- **Loader**: big sequencing counter with a split-curtain reveal
+- **Hero**: real-time WebGL virus (Three.js, shader-warped surface, instanced spike proteins, bloom + chromatic film pass). Click it to pulse it; it bursts apart as you scroll. Falls back to a 2D canvas version if WebGL is unavailable.
+- **Manifesto**: words light up as you scroll
+- **How it spreads**: pinned scroll story on a mock coin card: scan → $1 buy → call-out → infected
+- **Infect the board**: mini-game. Click coins to spend doses, infection spreads to neighbours, rugged coins block it. Times you and shares to X.
+- **Outbreak monitor**: transmission graph, live terminal, stats, host table (from `infections`)
+- **Genome / Biolab / Phases / FAQ**, giant footer wordmark
+- Smooth scroll (Lenis), split-text reveals (GSAP), spore cursor trail, exposure meter, optional synthesized sound, easter egg (type `cvirus`)
+
+All libraries are vendored in `vendor/`, so there's no CDN dependency. Because the hero uses an ES module, open the site through a web server (GitHub Pages, or `python3 -m http.server`) rather than double-clicking `index.html`; the 2D fallback still works from a file.
 
 ## Deploy
 
-Push to GitHub and enable **Settings → Pages → Deploy from branch** on the repo root. Works on Vercel/Netlify as a static site too.
+Push to GitHub and enable **Settings → Pages → Deploy from branch** on the repo root. The `CNAME` file points GitHub Pages at `ciruspf.net`; change it if you use a different domain. Works on Vercel/Netlify as a static site too.
