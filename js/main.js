@@ -209,18 +209,20 @@
   function wireLinks() {
     const ca = (CFG.contractAddress || "").trim();
     $$("[data-ca]").forEach((el) => { el.textContent = ca || "INCUBATING… CA DROPS AT LAUNCH"; el.title = ca; });
-    const setLink = (sel, url) => {
+    const setLink = (sel, url, hideIfEmpty) => {
       $$(sel).forEach((a) => {
-        if (url) { a.href = url; return; }
+        if (url) { a.href = url; a.hidden = false; return; }
+        if (hideIfEmpty) { a.hidden = true; a.style.display = "none"; return; }
         a.href = "#"; a.removeAttribute("target");
         a.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); toast("LINK DROPS AT LAUNCH"); }, true);
       });
     };
     setLink("[data-buy]", CFG.buyUrl || (ca ? `https://pump.fun/coin/${ca}` : ""));
-    setLink("[data-x]", CFG.xUrl || (CFG.xHandle ? `https://x.com/${CFG.xHandle}` : ""));
-    setLink("[data-tg]", CFG.telegramUrl || "");
+    setLink("[data-x]", CFG.xUrl || (CFG.xHandle ? `https://x.com/${CFG.xHandle}` : ""), true);
+    setLink("[data-tg]", CFG.telegramUrl || "", true);
     setLink("[data-dexs]", ca ? `https://dexscreener.com/solana/${ca}` : "");
     const dev = (CFG.devWallet || "").trim();
+    setLink("[data-devlink]", dev ? `https://solscan.io/account/${dev}` : "");
     $$("[data-dev]").forEach((a) => {
       if (dev) { a.textContent = dev; a.href = `https://solscan.io/account/${dev}`; }
       else { a.textContent = "ISOLATING… WALLET GOES PUBLIC AT LAUNCH"; a.removeAttribute("href"); }
