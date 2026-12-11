@@ -1,10 +1,10 @@
 /* ==========================================================================
-   $CVIRUS: UI engine
+   $CIRUS: UI engine
    ========================================================================== */
 (function () {
   "use strict";
 
-  const CFG = window.CVIRUS_CONFIG || {};
+  const CFG = window.CIRUS_CONFIG || {};
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -15,7 +15,7 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const pad = (n, l = 2) => String(n).padStart(l, "0");
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const TICKER = (CFG.ticker || "CVIRUS").toUpperCase();
+  const TICKER = (CFG.ticker || "CIRUS").toUpperCase();
   const DOSE = Number(CFG.dose) || 1;
   const HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
   const S = () => window.CV_SPRITES;
@@ -169,7 +169,7 @@
      LOADER
      ========================================================================== */
   const LOG = [
-    ["", "mount /dev/petri0"], ["", "load genome cvirus.fasta"], ["ok", "capsid proteins sequenced"],
+    ["", "mount /dev/petri0"], ["", "load genome cirus.fasta"], ["ok", "capsid proteins sequenced"],
     ["", "connect solana mainnet"], ["", "index pump.fun launches"], ["ok", "patient_zero.wallet armed"],
     ["", `dose_per_host = $${DOSE.toFixed(2)}`], ["err", "containment protocol not responding"], ["err", "CONTAINMENT FAILED"],
   ];
@@ -337,7 +337,7 @@
     };
     el._scr = requestAnimationFrame(step);
   }
-  const HERO_LINES = ["patient zero is on pump.fun.", "$1 in. call-out out. $CVIRUS left behind.", "your favourite chart is a host.", "no vaccine. no cure. just spread.", "every holder is a carrier."];
+  const HERO_LINES = ["patient zero is on pump.fun.", "$1 in. call-out out. $CIRUS left behind.", "your favourite chart is a host.", "no vaccine. no cure. just spread.", "every holder is a carrier."];
   function heroType() {
     const el = $("#heroType"); let li = 0, ci = 0, del = false;
     (function tick() {
@@ -399,7 +399,7 @@
     });
 
     document.addEventListener("visibilitychange", () => {
-      document.title = document.hidden ? "☣ come back, host…" : "$CVIRUS | Patient Zero Is On Pump.fun";
+      document.title = document.hidden ? "☣ come back, host…" : "$CIRUS | Patient Zero Is On Pump.fun";
     });
   }
 
@@ -444,7 +444,7 @@
         if (!part) return;
         if (/^\s+$/.test(part)) { parent.appendChild(document.createTextNode(" ")); return; }
         const s = document.createElement("span"); s.className = "wd"; s.textContent = part;
-        s._hot = hot || /CVIRUS/.test(part);
+        s._hot = hot || /CIRUS/.test(part);
         parent.appendChild(s); words.push(s);
       });
     };
@@ -989,7 +989,7 @@
   }
 
   /* ==========================================================================
-     EASTER EGG: type "cvirus"
+     EASTER EGG: type "cirus"
      ========================================================================== */
   function easterEgg() {
     let buf = "";
@@ -1017,7 +1017,7 @@
       if (e.target.closest && e.target.closest("input,textarea")) return;
       if (e.key.length !== 1) return;
       buf = (buf + e.key.toLowerCase()).slice(-6);
-      if (buf === "cvirus") { buf = ""; outbreak(); }
+      if (buf === "cirus") { buf = ""; outbreak(); }
     });
     let clicks = 0, ct;
     $(".nav__brand").addEventListener("click", () => { clicks++; clearTimeout(ct); ct = setTimeout(() => (clicks = 0), 1200); if (clicks >= 5) { clicks = 0; outbreak(); } });

@@ -1,9 +1,9 @@
 /* ==========================================================================
-   $CVIRUS CONFIG
+   $CIRUS CONFIG
    Everything you need to edit lives in this file. No build step.
    ========================================================================== */
-window.CVIRUS_CONFIG = {
-  ticker: "CVIRUS",
+window.CIRUS_CONFIG = {
+  ticker: "CIRUS",
 
   // Token mint address. Leave "" and the site shows "INCUBATING".
   // When set, the site pulls live price / market cap from DexScreener.
@@ -14,9 +14,9 @@ window.CVIRUS_CONFIG = {
 
   // Links. Empty links are hidden / fall back gracefully.
   buyUrl: "",        // e.g. "https://pump.fun/coin/<CA>"
-  xUrl: "",          // e.g. "https://x.com/cvirus"
-  xHandle: "",       // e.g. "cvirus" (without @), used in the call-out generator
-  telegramUrl: "",   // e.g. "https://t.me/cvirus"
+  xUrl: "",          // e.g. "https://x.com/cirus"
+  xHandle: "",       // e.g. "cirus" (without @), used in the call-out generator
+  telegramUrl: "",   // e.g. "https://t.me/cirus"
 
   // Pathogen profile (tokenomics panel)
   supply: "1,000,000,000",

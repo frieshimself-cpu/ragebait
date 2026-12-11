@@ -1,5 +1,5 @@
 /* ==========================================================================
-   $CVIRUS
+   $CIRUS
    ========================================================================== */
 :root {
   --bg: #030806;
@@ -188,7 +188,7 @@ html.has-gsap .split.is-split-in .ch { transform: none; }
    HERO
    ========================================================================== */
 main { position: relative; z-index: 2; }
-.hero { position: relative; height: 100vh; height: 100svh; min-height: 680px; display: grid; grid-template-rows: auto 1fr auto; padding: calc(var(--nav-h) + 6px) var(--pad) 0; overflow: hidden; }
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 680px; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); padding: calc(var(--nav-h) + 6px) var(--pad) 0; overflow: hidden; }
 .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
 .hero__canvas--gl { display: none; -webkit-mask-image: linear-gradient(180deg, #000 75%, transparent); mask-image: linear-gradient(180deg, #000 75%, transparent); }
 .has-gl .hero__canvas--gl { display: block; }
@@ -210,7 +210,7 @@ main { position: relative; z-index: 2; }
 .hero__alert i { width: 7px; height: 7px; background: var(--red); border-radius: 50%; box-shadow: 0 0 12px var(--red); animation: blink 1s steps(2) infinite; }
 @media (max-width: 700px) { .hero__top span:first-child { display: none; } }
 
-.hero__content { position: relative; z-index: 3; align-self: center; max-width: 720px; pointer-events: none; }
+.hero__content { position: relative; z-index: 3; align-self: center; max-width: 720px; min-width: 0; pointer-events: none; }
 @media (max-width: 700px) { .hero::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, transparent 18%, rgba(3,8,6,.55) 42%, rgba(3,8,6,.92) 70%); } }
 .hero__content > * { pointer-events: auto; }
 .hero__kicker { margin: 0 0 6px; font-size: clamp(18px, 2vw, 26px); color: var(--text); letter-spacing: .02em; }
@@ -639,7 +639,7 @@ main { position: relative; z-index: 2; }
 .footer__col a { color: var(--text); transition: color .2s, transform .3s var(--ease-out); width: fit-content; }
 .footer__col a:hover { color: var(--toxic); transform: translateX(4px); }
 .footer__k { font-size: 9.5px; letter-spacing: .28em; color: var(--toxic); margin-bottom: 6px; }
-.footer__mark { font-family: var(--display); font-weight: 900; font-size: 18.6vw; text-align: center; line-height: .78; letter-spacing: -.07em; color: transparent; -webkit-text-stroke: 1px rgba(157,255,60,.28); white-space: nowrap; margin: 0 -1vw; user-select: none; background: linear-gradient(180deg, rgba(157,255,60,.12), transparent 80%); -webkit-background-clip: text; background-clip: text; }
+.footer__mark { font-family: var(--display); font-weight: 900; font-size: 21.8vw; text-align: center; line-height: .78; letter-spacing: -.07em; color: transparent; -webkit-text-stroke: 1px rgba(157,255,60,.28); white-space: nowrap; margin: 0 -1vw; user-select: none; background: linear-gradient(180deg, rgba(157,255,60,.12), transparent 80%); -webkit-background-clip: text; background-clip: text; }
 .footer__fine { font-size: 11px; color: #4e6846; max-width: 880px; margin: 40px 0 26px; line-height: 1.7; }
 .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 10px; letter-spacing: .22em; color: var(--muted); padding-top: 22px; border-top: 1px solid var(--line); }
 @media (max-width: 800px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
@@ -662,4 +662,10 @@ main { position: relative; z-index: 2; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* hero buttons on phones: primary full width, secondary pair below */
+@media (max-width: 520px) {
+  .hero .cta-row .btn { flex: 1 1 auto; justify-content: center; }
+  .hero .cta-row .btn--toxic { flex-basis: 100%; }
 }

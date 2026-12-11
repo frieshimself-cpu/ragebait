@@ -1,5 +1,5 @@
 /* ==========================================================================
-   $CVIRUS: hero 3D virus + background particle field
+   $CIRUS: hero 3D virus + background particle field
    Pure canvas 2D with a hand-rolled 3D projection. No dependencies.
    ========================================================================== */
 (function () {

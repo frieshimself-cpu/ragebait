@@ -1,6 +1,6 @@
-# $CVIRUS
+# $CIRUS
 
-Landing page for **$CVIRUS**, the memecoin that spreads like a virus. The dev wallet (patient zero) buys $1 of other pump.fun coins, calls them out, and every call-out promotes $CVIRUS.
+Landing page for **$CIRUS**, the memecoin that spreads like a virus. The dev wallet (patient zero) buys $1 of other pump.fun coins, calls them out, and every call-out promotes $CIRUS.
 
 Front end only. Static HTML/CSS/JS with no build step and no dependencies. Open `index.html` or serve the folder.
 
@@ -9,7 +9,7 @@ Front end only. Static HTML/CSS/JS with no build step and no dependencies. Open 
 Everything lives in `js/config.js`:
 
 ```js
-window.CVIRUS_CONFIG = {
+window.CIRUS_CONFIG = {
   contractAddress: "",  // token mint. Empty shows "INCUBATING". Set it to enable live price from DexScreener
   devWallet: "",        // patient zero, linked to Solscan
   buyUrl: "",           // defaults to https://pump.fun/coin/<CA> once the CA is set
@@ -42,7 +42,7 @@ The graph, terminal, counters and host table all build themselves from this list
 - **Infect the board**: mini-game. Click coins to spend doses, infection spreads to neighbours, rugged coins block it. Times you and shares to X.
 - **Outbreak monitor**: transmission graph, live terminal, stats, host table (from `infections`)
 - **Genome / Biolab / Phases / FAQ**, giant footer wordmark
-- Smooth scroll (Lenis), split-text reveals (GSAP), spore cursor trail, exposure meter, optional synthesized sound, easter egg (type `cvirus`)
+- Smooth scroll (Lenis), split-text reveals (GSAP), spore cursor trail, exposure meter, optional synthesized sound, easter egg (type `cirus`)
 
 All libraries are vendored in `vendor/`, so there's no CDN dependency. Because the hero uses an ES module, open the site through a web server (GitHub Pages, or `python3 -m http.server`) rather than double-clicking `index.html`; the 2D fallback still works from a file.
 

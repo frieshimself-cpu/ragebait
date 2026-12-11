@@ -1,5 +1,5 @@
 /* ==========================================================================
-   $CVIRUS: WebGL hero
+   $CIRUS: WebGL hero
    Three.js virus with shader-displaced body, instanced spike proteins,
    orbiting spore field, host network, bloom + chromatic film pass.
    If anything here fails, js/virus.js keeps rendering the 2D fallback.
