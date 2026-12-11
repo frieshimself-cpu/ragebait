@@ -7,10 +7,10 @@ window.CVIRUS_CONFIG = {
 
   // Token mint address. Leave "" and the site shows "INCUBATING".
   // When set, the site pulls live price / market cap from DexScreener.
-  contractAddress: "",
+  contractAddress: "5JHLWUCiYYj4jJygpUWfTZJKKjPMdA8gQjUyezKvpump",
 
   // The dev wallet (patient zero). Shown on the site + linked to Solscan.
-  devWallet: "",
+  devWallet: "F2LNcozXYtZ5vas3SzQqwof5W33d3g8rTWV8yB5HhqGg",
 
   // Links. Empty links are hidden / fall back gracefully.
   buyUrl: "",        // e.g. "https://pump.fun/coin/<CA>"
