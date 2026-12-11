@@ -298,7 +298,7 @@
       if (W < 700) return;
       ctx.fillStyle = "rgba(157,255,60,0.7)";
       ctx.font = "600 10px JetBrains Mono, monospace";
-      ctx.fillText(`CV-01 // ${(t * 13.37 % 100).toFixed(2)} μm`, CX + rr * 0.72, CY - rr * 0.72);
+      ctx.fillText(`CI-01 // ${(t * 13.37 % 100).toFixed(2)} μm`, CX + rr * 0.72, CY - rr * 0.72);
       ctx.fillText(`ROT ${(AY % TAU).toFixed(3)} rad`, CX + rr * 0.72, CY - rr * 0.72 + 14);
     }
     requestAnimationFrame(frame);
